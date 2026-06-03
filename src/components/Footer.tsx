@@ -1,7 +1,7 @@
 import Logo from './Logo';
 
 export default function Footer() {
-  const currentYear = 2025; // Keeping specific year requested by user
+  const currentYear = new Date().getFullYear();
 
   const links = [
     { name: 'Início', href: '#inicio' },
@@ -10,6 +10,7 @@ export default function Footer() {
     { name: 'Diferenciais', href: '#diferenciais' },
     { name: 'Atuação', href: '#atuacao' },
     { name: 'Contato', href: '#contato' },
+    { name: '📞 (51) 99733-8394', href: 'tel:+5551997338394' },
   ];
 
   return (
@@ -24,7 +25,7 @@ export default function Footer() {
           
           {/* Logo and Slogan descriptor Column */}
           <div className="md:col-span-5 space-y-4">
-            <Logo className="h-10 md:h-12" light={true} />
+            <Logo className="h-10 md:h-12" isFooter={true} />
             <p className="text-white/80 font-bold font-display text-sm tracking-wide">
               Precisão técnica para transformar território em informação.
             </p>

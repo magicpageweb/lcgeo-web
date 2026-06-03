@@ -91,46 +91,10 @@ export default function About() {
               <p className="text-xl font-bold text-navy font-display mt-0.5">Nossa Cronologia de Evolução</p>
             </div>
 
-            {/* Main Interactive Stage Display Cards */}
-            <div className="min-h-[160px] bg-white p-6 rounded-2xl border border-gray-150 shadow-inner relative overflow-hidden flex flex-col justify-center">
-              {/* Topographic faint contour inside card */}
-              <div className="absolute -right-16 -bottom-16 w-44 h-44 rounded-full border border-gray-100 flex items-center justify-center pointer-events-none">
-                <div className="w-32 h-32 rounded-full border border-gray-100" />
-                <div className="w-20 h-20 rounded-full border border-gray-100" />
-              </div>
-
-              {timelineEvents.map((evt, idx) => {
-                if (idx !== activeStage) return null;
-                const IconComponent = evt.icon;
-                return (
-                  <motion.div
-                    key={evt.year}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="flex flex-col md:flex-row gap-4 items-start relative z-10"
-                  >
-                    <div className="p-3 bg-delrey text-white rounded-xl shadow-md min-w-[48px] flex items-center justify-center">
-                      <IconComponent className="w-6 h-6" />
-                    </div>
-                    <div className="space-y-1">
-                      <span className="inline-block bg-medium/10 text-medium font-mono text-xs font-bold px-2.5 py-0.5 rounded">
-                        Ano: {evt.year}
-                      </span>
-                      <h4 className="text-lg font-bold text-navy leading-tight">{evt.title}</h4>
-                      <p className="text-sm text-darkgray/80 leading-relaxed capitalize-first">
-                        {evt.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-
             {/* Timeline Track Nodes clickable controllers */}
-            <div className="relative pt-6">
+            <div className="relative pt-2 pb-2">
               {/* Connecting line */}
-              <div className="absolute top-12 left-6 right-6 h-1.5 bg-gray-200 rounded-full pointer-events-none">
+              <div className="absolute top-8 left-6 right-6 h-1.5 bg-gray-200 rounded-full pointer-events-none">
                 <div
                   className="h-full bg-medium rounded-full transition-all duration-500 ease-out"
                   style={{ width: `${(activeStage / (timelineEvents.length - 1)) * 100}%` }}
@@ -168,6 +132,42 @@ export default function About() {
                   );
                 })}
               </div>
+            </div>
+
+            {/* Main Interactive Stage Display Cards */}
+            <div className="min-h-[160px] bg-white p-6 rounded-2xl border border-gray-150 shadow-inner relative overflow-hidden flex flex-col justify-center">
+              {/* Topographic faint contour inside card */}
+              <div className="absolute -right-16 -bottom-16 w-44 h-44 rounded-full border border-gray-100 flex items-center justify-center pointer-events-none">
+                <div className="w-32 h-32 rounded-full border border-gray-100" />
+                <div className="w-20 h-20 rounded-full border border-gray-100" />
+              </div>
+
+              {timelineEvents.map((evt, idx) => {
+                if (idx !== activeStage) return null;
+                const IconComponent = evt.icon;
+                return (
+                  <motion.div
+                    key={evt.year}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="flex flex-col md:flex-row gap-4 items-start relative z-10"
+                  >
+                    <div className="p-3 bg-delrey text-white rounded-xl shadow-md min-w-[48px] flex items-center justify-center">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <div className="space-y-1">
+                      <span className="inline-block bg-medium/10 text-medium font-mono text-xs font-bold px-2.5 py-0.5 rounded">
+                        Ano: {evt.year}
+                      </span>
+                      <h4 className="text-lg font-bold text-navy leading-tight">{evt.title}</h4>
+                      <p className="text-sm text-darkgray/80 leading-relaxed capitalize-first">
+                        {evt.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
 
           </div>

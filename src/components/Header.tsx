@@ -41,7 +41,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Logo element */}
           <a href="#inicio" className="flex items-center" id="header-logo-link">
-            <Logo className="h-10 md:h-12" light={true} />
+            <Logo className="h-10 md:h-12" />
           </a>
 
           {/* Desktop Navigation */}

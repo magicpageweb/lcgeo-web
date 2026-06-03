@@ -2,12 +2,14 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import Gallery from './components/Gallery';
 import Differentials from './components/Differentials';
 import Coverage from './components/Coverage';
 import Process from './components/Process';
 import CTA from './components/CTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import WhatsAppWidget from './components/WhatsAppWidget';
 
 export default function App() {
   return (
@@ -25,6 +27,9 @@ export default function App() {
         
         {/* Expanded Services Catalog Bento Grid (Topografia, Georref Lei 10.267/01, etc.) */}
         <Services />
+        
+        {/* Gallery Section */}
+        <Gallery />
         
         {/* Operational pillars & technology differentials */}
         <Differentials />
@@ -44,6 +49,9 @@ export default function App() {
 
       {/* Polish footer including structural coordinates references */}
       <Footer />
+
+      {/* Floating Premium WhatsApp Widget */}
+      <WhatsAppWidget />
     </div>
   );
 }
